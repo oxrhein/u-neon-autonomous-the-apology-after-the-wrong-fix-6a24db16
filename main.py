@@ -44,6 +44,11 @@ def check_line(line: str) -> None:
     # It must read as an apology in the agent's own voice, so the line
     # has to open with the apology itself, not with a setup clause.
     assert line.startswith("Sorry"), "entry must open with the apology"
+    # A one-breath apology reads flat with a stumble in the middle: no
+    # double space anywhere, and the twist must sit at the very end —
+    # the thank-you card is the punchline, so nothing may follow it.
+    assert "  " not in line, "entry must not contain a double space"
+    assert line.lower().endswith("thank-you card."), "entry must end on the twist"
     # The apology's three beats must all be in the line: the wrong
     # bug, the confidence, and the grateful real bug at the end.
     lowered = line.lower()
